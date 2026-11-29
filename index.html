@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
   <head>
@@ -13,12 +12,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
-    <script src="js/script.js" defer></script>
+    <!-- <script type="module" src="src/main.js" defer></script> -->
+      <script type="module" src="src/main.js" defer></script>
   </head>
 
   <body class="font-inter">
-
     <header class="bg-[#080808] p-4 sm:p-6">
       <nav class="flex items-center gap-4">
         <span
@@ -29,10 +29,10 @@
         <span class="text-white text-[19px] font-bold"> Sériescope </span>
       </nav>
     </header>
-
+  
     <main class="bg-[#101010] p-4 sm:p-6">
-
       <section>
+
         <h1 class="text-[#FAFAFA] text-[24px] font-bold">
           Explore les séries TV
         </h1>
@@ -45,9 +45,8 @@
       <section
         class="p-2 sm:p-4 m-2 rounded-[14px] border border-[#393939] bg-[#191919]"
       >
-        <form id="frmaulaireAjouter"  class="flex flex-col gap-4 p-2">
-
-          <h3 class="text-[21px] font-bold text-[#FAFAFA]">
+        <form id="frmaulaireAjouter" class="flex flex-col gap-4 p-2">
+          <h3 id="title-ajouter" class="text-[21px] font-bold text-[#FAFAFA]">
             Ajouter une série
           </h3>
 
@@ -57,7 +56,6 @@
 
           <!-- MODIFICATION 1 : GRID RESPONSIVE DU FORMULAIRE -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
             <div class="flex flex-col gap-2">
               <label
                 class="text-[14px] font-semibold text-[#FAFAFA]"
@@ -82,7 +80,9 @@
                 for="Genre"
               >
                 Genre(s) *
-                <span class="text-[#BABABA] text-[9px] items-center font-normal">
+                <span
+                  class="text-[#BABABA] text-[9px] items-center font-normal"
+                >
                   séparés par des virgules
                 </span>
               </label>
@@ -115,22 +115,20 @@
                 class="w-full border-amber-50 border p-2 rounded-lg text-[14px] text-[#BABABA]"
               ></textarea>
             </div>
-
           </div>
 
           <button
             class="bg-[#EEEEEE] rounded-lg flex flex-col text-[#101010] font-bold p-3 w-fit"
             type="submit"
+            id="button-ajouter"
           >
             ＋ Ajouter la série
           </button>
-
         </form>
       </section>
 
       <!-- Catalogue -->
       <section class="m-1">
-
         <div>
           <h2 class="text-[21px] text-[#FAFAFA] font-bold">
             Catalogue des séries
@@ -145,9 +143,9 @@
         <section
           class="p-3 mt-6 rounded-[14px] border border-[#393939] bg-[#191919]"
         >
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-3">
-
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-3"
+          >
             <div class="flex flex-col gap-2">
               <label
                 class="text-[#FAFAFA] text-[14px] font-semibold"
@@ -182,12 +180,28 @@
               </select>
             </div>
 
+             <div class="flex flex-col gap-2">
+              <label
+                class="text-[#FAFAFA] text-[14px] font-semibold"
+                for="langue"
+              >
+                language
+              </label>
+
+              <select
+                class="w-full border border-[#393939] p-2 rounded-lg text-[14px] text-[#BABABA] bg-[#191919]"
+                name="language"
+                id="langue"
+              >
+                <option value="choix une language">choix une language</option>
+              </select>
+            </div>
+
             <div class="flex items-end">
               <button class="w-full p-2 rounded-lg text-[#FAFAFA] text-[12px]">
                 ↻ Réinitialiser
               </button>
             </div>
-
           </div>
         </section>
 
@@ -196,7 +210,6 @@
           id="cardes"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"
         >
-
           <!-- <article class="rounded-[14px] border border-[#393939] bg-[#191919]">
             <div class="flex flex-col">
               <img
@@ -256,7 +269,6 @@
               </p>
             </div>
           </article> -->
-
         </section>
       </section>
     </main>
