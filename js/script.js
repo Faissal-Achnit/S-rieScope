@@ -126,9 +126,9 @@ function rechercherEtfiltter() {
   AfficherLescarte(resulta);
 }
 
-inputrechrecher.addEventListener("input", triter);
+inputrechrecher.addEventListener("input", rechercherEtfiltter);
 
-select.addEventListener("change", triter);
+select.addEventListener("change", rechercherEtfiltter);
 
 const nomSerie = document.querySelector("#nom-serie");
 const Genre = document.querySelector("#Genre");
@@ -146,7 +146,11 @@ function ajouterSeries() {
     genres: [genre],
     summary: descriPtion,
   };
+  
   series.unshift(nouvelleSerie);
+
+
+  
 
   AfficherLescarte(series);
 
